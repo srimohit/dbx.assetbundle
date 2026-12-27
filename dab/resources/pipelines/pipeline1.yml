@@ -1,0 +1,21 @@
+id: 97e57df8-eb1f-4fbb-a2d6-af87c8178906
+pipeline_type: WORKSPACE
+name: Pipeline1
+libraries:
+  - glob:
+      include: ../../src/Pipeline1/transformations/**
+schema: default
+continuous: false
+development: false
+photon: true
+channel: CURRENT
+catalog: workspace
+serverless: true
+root_path: ../../src/Pipeline1
+parent_path: /Workspace/Users/srimohit@yahoo.com
+path: /Workspace/Users/srimohit@yahoo.com/Pipeline1
+testing:
+  sources:
+    - glob:
+        include: /Workspace/Users/srimohit@yahoo.com/New Pipeline 2026-12-27
+          13:59/tests/**
