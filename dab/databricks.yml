@@ -1,0 +1,44 @@
+bundle:
+  name: dab
+  uuid: 9ae8a78b-afdc-4236-b9a6-b399bc285ba1
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+variables:
+  catalog:
+    description: Catalog to use
+  schema:
+    description: Schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-7165b770-2aff.cloud.databricks.com
+      root_path: /Workspace/DEV/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: Databricks_BootCamp
+      schema: ${workspace.current_user.short_name}
+    permissions:
+      - group_name: admins
+        level: CAN_MANAGE
+    presets:
+      name_prefix: ${workspace.current_user.short_name}_
+      source_linked_deployment: false
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-7165b770-2aff.cloud.databricks.com
+      root_path: /Workspace/PROD/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: Databricks_BootCamp
+      schema: prod
+    permissions:
+      - user_name: srimohit@yahoo.com
+        level: CAN_MANAGE
+      - group_name: admins
+        level: CAN_MANAGE
