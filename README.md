@@ -1,8 +1,24 @@
+<img src="assets/banner.svg" alt="One bundle deployed to a dev and a prod target" width="100%">
+
 # Databricks Asset Bundle: dev and prod
+
+![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white)
+![Asset Bundles](https://img.shields.io/badge/Asset%20Bundles-B3261E?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
 A starter Databricks Asset Bundle that keeps a job and a pipeline in Git, with catalog and schema variables that change per target.
 
 ## What it shows
+
+```mermaid
+flowchart LR
+    g[("Git repo")] --> b["Asset bundle<br/>databricks.yml"]
+    b -->|"--target dev"| d["Dev workspace folder"]
+    b -->|"--target prod"| p["Prod workspace folder"]
+    classDef key fill:#FF6B4A,stroke:#FF6B4A,color:#10182B,font-weight:bold
+    classDef warn stroke:#FF6B4A,stroke-width:2px,stroke-dasharray:5 4
+    class b key
+```
 
 - One project deployed to two targets, `dev` and `prod`, from the same code
 - A job, defined in YAML, that runs a notebook
